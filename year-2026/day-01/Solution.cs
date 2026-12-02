@@ -13,14 +13,7 @@ public class Solution : Solver
 
         foreach (string id in input)
         {
-            if (idToCount.TryGetValue(id, out int value))
-            {
-                idToCount[id] = ++value;
-            }
-            else
-            {
-                idToCount[id] = 1;
-            }
+            idToCount[id] = idToCount.GetValueOrDefault(id) + 1;
         }
 
         return idToCount.OrderByDescending(k => k.Value).Take(3).Select(k => int.Parse(k.Key)).Aggregate((a, b) => a * b);
@@ -32,14 +25,7 @@ public class Solution : Solver
 
         foreach (string id in input)
         {
-            if (idToCount.TryGetValue(id, out int value))
-            {
-                idToCount[id] = ++value;
-            }
-            else
-            {
-                idToCount[id] = 1;
-            }
+            idToCount[id] = idToCount.GetValueOrDefault(id) + 1;
         }
 
         return idToCount.OrderBy(k => k.Value).Take(3).Select(k => int.Parse(k.Key)).Aggregate((a, b) => a * b);
