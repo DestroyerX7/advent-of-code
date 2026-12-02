@@ -183,21 +183,21 @@ public partial class Program
         }
     }
 
-    public static void WriteLine(object? obj = null, ConsoleColor foregroundColor = ConsoleColor.White)
+    private static void WriteLine(object? obj = null, ConsoleColor foregroundColor = ConsoleColor.White)
     {
         Console.ForegroundColor = foregroundColor;
         Console.WriteLine(obj);
         Console.ResetColor();
     }
 
-    public static void Write(object? obj = null, ConsoleColor foregroundColor = ConsoleColor.White)
+    private static void Write(object? obj = null, ConsoleColor foregroundColor = ConsoleColor.White)
     {
         Console.ForegroundColor = foregroundColor;
         Console.Write(obj);
         Console.ResetColor();
     }
 
-    public static ConsoleColor GetColorBySolveTime(double solveTime)
+    private static ConsoleColor GetColorBySolveTime(double solveTime)
     {
         if (solveTime < 500)
         {
